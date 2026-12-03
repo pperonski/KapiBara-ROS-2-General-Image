@@ -1,0 +1,10 @@
+[project]
+name = "embedder"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "cv>=1.0.0",
+    "cv-bridge>=1.13.0.post0",
+    "ultralytics>=8.4.219",
+    "numpy==1.26.4"
+]
