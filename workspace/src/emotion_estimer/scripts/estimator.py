@@ -5,22 +5,20 @@ from rclpy.node import Node
 
 from std_msgs.msg import Float64MultiArray
 from sensor_msgs.msg import Image
-from rclpy.executors import MultiThreadedExecutor
 
 from scipy.signal import spectrogram
 
-from sensor_msgs.msg import Range,Imu,PointCloud2
-from geometry_msgs.msg import Quaternion
+from sensor_msgs.msg import Imu
 
 from kapibara_interfaces.msg import Emotions
 from kapibara_interfaces.msg import Microphone
 from kapibara_interfaces.msg import PiezoSense
 
-import os
-
 from timeit import default_timer as timer
-import time
 import numpy as np
+
+from emotion_estimer.forward_forward import HebForwardForward
+from workspace.src.emotion_estimer.emotion_estimer.hebbian_ffn import torch
 
 class EmotionEstimator(Node):
 

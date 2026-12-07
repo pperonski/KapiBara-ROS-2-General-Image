@@ -1,5 +1,5 @@
 #!/bin/bash
-path=$(dirname -- "$@");
+path=$(dirname -- "$1");
 pushd $path
 /usr/bin/env -S uv run "$@"
 popd

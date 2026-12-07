@@ -15,6 +15,7 @@ services:
       - ./env/dev
     volumes:
       - ./entrypoints/entrypoint.dev.sh:/entrypoint.sh:rwx
+      - ./fastdds_shm.xml:/app/fastdds_shm.xml
       - ./commands/:/cmd
       - ./dependencies/:/dep
       - ./workspace:/app:rw
