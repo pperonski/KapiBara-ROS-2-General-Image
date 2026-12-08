@@ -12,6 +12,7 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Encoder.msg"
@@ -22,6 +23,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/FaceEmbed.msg"
   "msg/RectI.msg"
   "msg/Vector2DI.msg"
+  "msg/Embedding.msg"
   "msg/Emotions.msg"
   "msg/EncodersAndSpeed.msg"
   "msg/CanPing.msg"
@@ -31,6 +33,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/PointValue2D.msg"
   "srv/Emotions.srv"
   "srv/StopMind.srv"
+  DEPENDENCIES std_msgs
 )
 
 if(BUILD_TESTING)
